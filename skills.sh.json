@@ -1,0 +1,26 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Orchestration & Setup",
+      "description": "Bootstrap project agent context and coordinate planning, git sync, and concurrent worktrees.",
+      "skills": [
+        "agent-team-init",
+        "tech-lead",
+        "repo-analyzer",
+        "git-puller"
+      ]
+    },
+    {
+      "title": "Execution & Quality Gates",
+      "description": "Apply prescriptive edits, verify consistency, run quality/Sonar gates, and prepare PRs.",
+      "skills": [
+        "changer",
+        "meddler",
+        "sonar-agent",
+        "pr-manager"
+      ]
+    }
+  ]
+}
