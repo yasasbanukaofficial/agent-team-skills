@@ -19,9 +19,9 @@ Before planning, reading code, fixing bugs, running quality/Sonar checks, or ope
 1. **Triage & Plan (`tech-lead`)**: Identify target repo(s), inspect **Tier 1** (`<repo>/CLAUDE.md`, `.claude/`, `.cursor/`) then **Tier 2** (shared guidelines if present), design exact file-by-file changes and tests, and choose which worker(s) to dispatch.
 2. **Pre-Change Sync & Worktree Isolation (`git-puller`)**:
    - **Single task on a clean repo**: `git-puller` checks out the configured base branch (`main`/`dev`/`development`), runs `git pull --ff-only`, and creates a Tier-1/conventional branch.
-   - **Multiple concurrent tasks** (especially on the same repo, or when the main checkout is dirty/serving): Isolate each task in its own **`git worktree`** under `<workspace-root>/.worktrees/<repo-name>/<task-slug>` forked from `origin/<base>` (`git -C <repo> fetch origin <base> && git -C <repo> worktree add -b <branch> <worktree-path> origin/<base>`). Pass that worktree path to `changer`, `sonar-agent`, and `pr-manager`.
+   - **Multiple concurrent tasks** (especially on the same repo, or when the main checkout is dirty/serving): Isolate each task in its own **`git worktree`** under `<workspace-root>/.worktrees/<repo-name>/<task-slug>` forked from `origin/<base>` (`git -C <repo> fetch origin <base> && git -C <repo> worktree add -b <branch> <worktree-path> origin/<base>`). Pass that worktree path to `changer` and `pr-manager`.
 3. **Execution (`changer` / `repo-analyzer`)**: Workers execute Tech Lead's explicit file-by-file plan literally inside the assigned repo/worktree path under **Tier 1 > Tier 2 > Tier 3** rules.
-4. **Quality & Sonar Verification (`sonar-agent`)**: Run project tests, linters, coverage, and SonarQube analysis (if configured via `sonar-project.properties`, `pom.xml`, or `.agents/services/sonar-commands.md`) inside the task's repo/worktree path, following any Tier 1/Tier 2 scan procedure and restoring any temporary scan edits.
+4. **Quality Verification**: Run project tests, linters, and coverage checks (plus any configured static analysis) inside the task's repo/worktree path, following any Tier 1/Tier 2 rules and restoring any temporary overrides.
 5. **User Verification Gate**: Tech Lead verifies diffs, tests, and quality checks, then notifies the user for review.
 6. **PR Preparation, Review & Submission (`pr-manager`, after user approval)**: Only when the user explicitly approves, open a PR from the task's repo/worktree strictly against the configured base branch following Tier 1 rules, Tier 2 guidelines, and `.agents/templates/pr-template.md`. Remove worktrees only after merge or explicit user approval (`git -C <repo> worktree remove <path>`).
 
@@ -36,7 +36,7 @@ Before planning, reading code, fixing bugs, running quality/Sonar checks, or ope
 - `.agents/services/sonar-commands.md` — SonarQube project keys and scan commands (using `$SONAR_TOKEN`).
 
 ## Custom Agents (`.agents/skills/`)
-Specialists (`/tech-lead`, `/repo-analyzer`, `/git-puller`, `/changer`, `/meddler`, `/sonar-agent`, `/pr-manager`) follow `.agents/skills/<agent>/SKILL.md` (or global `~/.agents/skills/<agent>/SKILL.md`):
+Specialists (`/tech-lead`, `/repo-analyzer`, `/git-puller`, `/changer`, `/meddler`, `/pr-manager`) follow `.agents/skills/<agent>/SKILL.md` (or global `~/.agents/skills/<agent>/SKILL.md`):
 - **Token budget**: read via `rg`/`grep` and line ranges only.
 - **File-based communication**: read `.agents/context/inbox/<agent>.md` + `decisions.md`, update `.agents/context/status/<agent>.md` (max 20 lines).
 - **Approval gate**: no commit, push, download, or PR creation without explicit user approval.

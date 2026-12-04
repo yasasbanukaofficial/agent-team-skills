@@ -47,7 +47,7 @@ while IFS= read -r -d '' file; do
   copy_file "$file" "$TARGET_DIR/$rel"
 done < <(find "$SCAFFOLD_DIR/.agents" -type f -print0 | sort -z)
 
-for skill in tech-lead repo-analyzer git-puller changer meddler sonar-agent pr-manager; do
+for skill in tech-lead repo-analyzer git-puller changer meddler pr-manager; do
   if [[ -f "$SKILLS_DIR/$skill/SKILL.md" ]]; then
     copy_file "$SKILLS_DIR/$skill/SKILL.md" "$TARGET_DIR/.agents/skills/$skill/SKILL.md"
   fi

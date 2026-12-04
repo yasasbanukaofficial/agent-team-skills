@@ -14,11 +14,10 @@
     },
     {
       "title": "Execution & Quality Gates",
-      "description": "Apply prescriptive edits, verify consistency, run quality/Sonar gates, and prepare PRs.",
+      "description": "Apply prescriptive edits, verify consistency, and prepare PRs.",
       "skills": [
         "changer",
         "meddler",
-        "sonar-agent",
         "pr-manager"
       ]
     }

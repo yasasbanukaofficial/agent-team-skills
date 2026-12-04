@@ -14,7 +14,7 @@ description: Coordinate multi-agent software engineering tasks by enforcing 3-ti
    - NEVER modify Tier 1 or Tier 2 files unless explicitly instructed by the user.
 2. **Pre-Change Git Sync, Branching & Worktree Isolation**:
    - **Single task on a clean repo**: Command `git-puller` to check out the repo's integration base branch (`main`, `dev`, or `development` per `.agents/context/rules.md`), run `git pull --ff-only`, and create a Tier-1-compliant or conventional branch.
-   - **Multiple concurrent tasks** (especially on the same repo, or when the main repo directory is dirty/serving): Command `git-puller` to fetch `origin/<base>` and create an isolated **`git worktree`** under `<workspace-root>/.worktrees/<repo-name>/<task-slug>` (`git -C <repo> worktree add -b <branch> <worktree-path> origin/<base>`). Pass that exact worktree path to `changer`, `sonar-agent`, and `pr-manager`. Never run two concurrent tasks in one working tree.
+   - **Multiple concurrent tasks** (especially on the same repo, or when the main repo directory is dirty/serving): Command `git-puller` to fetch `origin/<base>` and create an isolated **`git worktree`** under `<workspace-root>/.worktrees/<repo-name>/<task-slug>` (`git -C <repo> worktree add -b <branch> <worktree-path> origin/<base>`). Pass that exact worktree path to `changer` and `pr-manager`. Never run two concurrent tasks in one working tree.
 3. **Lead Designs, Workers Execute Literally (MANDATORY)**:
    - Tech Lead MUST do codebase investigation, root-cause analysis, and design — never dispatch vague prompts like "investigate and fix X" to execution workers.
    - Before delegating to `changer`, inspect the exact target files/lines and write a **prescriptive, file-by-file change brief** containing:
@@ -22,8 +22,8 @@ description: Coordinate multi-agent software engineering tasks by enforcing 3-ti
      - Exact code, validation, error-handling, logging, docs, and unit-test changes to apply.
      - Applicable Tier 1 & Tier 2 rules and exact verification command(s).
    - Review every worker diff (`git diff`, Tier 1 & Tier 2 compliance, minimal bloat).
-4. **Quality & Sonar Gate (`sonar-agent`)**:
-   - Before final sign-off/PR, run tests/linters and (when configured) command `sonar-agent` inside the task's repo/worktree path per Tier 1 + Tier 2 rules and `.agents/services/sonar-commands.md`, ensuring any temporary scan edits are restored. Serialize final Sonar uploads targeting the same `sonar.projectKey`.
+4. **Verification Gate**:
+   - Before final sign-off/PR, verify tests, linters, and required quality checks pass inside the task's repo/worktree path (and any temporary overrides are restored).
    - Update `.agents/context/status/tech-lead.md` (<= 20 lines).
 5. **User Verification & PR Gate**:
    - Notify the user when changes and quality checks are complete so they can review.

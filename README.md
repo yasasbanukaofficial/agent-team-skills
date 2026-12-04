@@ -38,9 +38,8 @@ Works with Antigravity, Claude Code, Cursor, Codex, OpenCode, and Gemini.
 flowchart LR
     A["1. /tech-lead\nTriage Tier 1-3 Rules & Plan"] --> B["2. /git-puller\nSync Base or Git Worktree"]
     B --> C["3. /changer\nApply Prescriptive Spec"]
-    C --> D["4. /sonar-agent\nTests, Coverage & Sonar"]
-    D --> E{"5. User\nApproval Gate"}
-    E -->|Approved| F["6. /pr-manager\nPre-check & PR to Base"]
+    C --> D{"4. User\nApproval Gate"}
+    D -->|Approved| E["5. /pr-manager\nPre-check & PR to Base"]
 
     classDef lead fill:#172554,stroke:#60a5fa,color:#ffffff;
     classDef git fill:#2e1065,stroke:#c084fc,color:#ffffff;
@@ -50,9 +49,9 @@ flowchart LR
 
     class A lead;
     class B git;
-    class C,D exec;
-    class E gate;
-    class F pr;
+    class C exec;
+    class D gate;
+    class E pr;
 ```
 
 ---
@@ -67,7 +66,6 @@ flowchart LR
 | `/git-puller` | Git Sync | Safely pulls `main`/`dev`/`development` (`--ff-only`) or creates isolated `.worktrees/` for parallel tasks. |
 | `/changer` | Executor | Literally applies Tech Lead's prescriptive edits inside the assigned repo or worktree and runs targeted tests. |
 | `/meddler` | Consistency | Runs `.agents/scripts/meddler-check.sh` (`<= 20` line status cap, `state:` checks) without wasting tokens. |
-| `/sonar-agent` | Quality Gate | Runs coverage & SonarQube checks, fixes issues if authorized, restores temp overrides, and reports metrics. |
 | `/pr-manager` | PR & Review | Runs regression pre-checks, formats PRs from Tier 1 / `pr-template.md`, and opens PRs after approval. |
 
 ---

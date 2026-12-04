@@ -18,7 +18,7 @@ Use this skill when setting up the multi-agent workflow in a new or existing pro
    - Otherwise, create the following files directly in `<target-workspace>` without modifying any existing `CLAUDE.md`, `.claude/`, or `.cursor/` files:
      - `AGENTS.md`: 3-tier rule hierarchy (`Tier 1: Repo rules` > `Tier 2: Shared/Org guidelines` > `Tier 3: .agents/`), repo/branch list, end-to-end orchestration flow (including `.worktrees/<repo>/<task-slug>` for concurrent tasks), and living-context index.
      - `.agents/context/common-rules.md`, `rules.md`, `decisions.md`, `mistakes.md`, `repo-map.md`.
-     - `.agents/context/inbox/<agent>.md` and `.agents/context/status/<agent>.md` (with `state: idle`) for `tech-lead`, `repo-analyzer`, `git-puller`, `changer`, `meddler`, `sonar-agent`, `pr-manager`.
+     - `.agents/context/inbox/<agent>.md` and `.agents/context/status/<agent>.md` (with `state: idle`) for `tech-lead`, `repo-analyzer`, `git-puller`, `changer`, `meddler`, `pr-manager`.
      - `.agents/scripts/meddler-check.sh` (executable, checks `status/*.md` `<= 20` lines + `^state:` and non-empty `decisions.md`).
      - `.agents/services/links.md`, `services.md`, `sonar-commands.md` (using `$SONAR_TOKEN`, never hardcoded tokens).
      - `.agents/templates/pr-template.md`.
